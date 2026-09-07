@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { generateChatReply } from "./lib/gemini-server";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -47,6 +48,39 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const url = new URL(request.url);
+      if (url.pathname === "/api/chat" && request.method === "POST") {
+        try {
+          const body = (await request.json()) as {
+            messages?: Array<{ role: "user" | "assistant" | "model"; content: string }>;
+            userName?: string;
+            systemPrompt?: string;
+          };
+          const messages = body.messages ?? [];
+          const userName = body.userName ?? "User";
+          const reply = await generateChatReply(messages, userName, body.systemPrompt);
+          return new Response(JSON.stringify(reply), {
+            status: 200,
+            headers: {
+              "content-type": "application/json",
+              "cache-control": "no-cache",
+            },
+          });
+        } catch (err) {
+          console.error("API /api/chat error:", err);
+          return new Response(
+            JSON.stringify({
+              text: "An error occurred while generating a response. Please try again.",
+              source: "fallback",
+            }),
+            {
+              status: 200,
+              headers: { "content-type": "application/json" },
+            },
+          );
+        }
+      }
+
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

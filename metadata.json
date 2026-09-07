@@ -1,0 +1,6 @@
+{
+  "name": "Nexo AI Chat Bot",
+  "description": "An intelligent AI chat bot with user authentication, custom profile welcome greeting, conversational AI, and full Python implementation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

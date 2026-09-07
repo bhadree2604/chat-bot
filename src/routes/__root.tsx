@@ -77,15 +77,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Nexo AI — Chat With AI Assistant" },
+      { title: "Nexo AI Chat Bot" },
       {
         name: "description",
-        content: "An AI chat workspace for writing, images, research, analytics, and code.",
+        content:
+          "An intelligent AI chat bot with user authentication, custom profile welcome greeting, conversational AI, and full Python implementation.",
       },
-      { property: "og:title", content: "Nexo AI — Chat With AI Assistant" },
+      { property: "og:title", content: "Nexo AI Chat Bot" },
       {
         property: "og:description",
-        content: "An AI chat workspace for writing, images, research, analytics, and code.",
+        content:
+          "An intelligent AI chat bot with user authentication, custom profile welcome greeting, conversational AI, and full Python implementation.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
